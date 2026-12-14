@@ -2,7 +2,6 @@ package com.seefood.hotdog
 
 import android.Manifest
 import android.content.pm.PackageManager
-import android.graphics.Color
 import android.os.Bundle
 import android.util.Log
 import android.widget.Toast
@@ -21,7 +20,8 @@ import java.util.concurrent.Executors
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
-    private lateinit var detector: HotdogDetector
+    // The GPU delegate must be created, invoked and closed on the same thread.
+    private var detector: HotdogDetector? = null
     private lateinit var analysisExecutor: ExecutorService
 
     private val requestPermission =
@@ -38,7 +38,6 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        detector = HotdogDetector(this)
         analysisExecutor = Executors.newSingleThreadExecutor()
 
         if (hasCameraPermission()) startCamera()
@@ -78,9 +77,9 @@ class MainActivity : AppCompatActivity() {
     /** Runs on [analysisExecutor]; converts the frame, detects, then updates the UI. */
     private fun analyze(image: ImageProxy) {
         try {
+            val model = detector ?: HotdogDetector(applicationContext).also { detector = it }
             val bitmap = ImageUtils.toUprightBitmap(image)
-            val result = detector.detect(bitmap)
-            bitmap.recycle()
+            val result = try { model.detect(bitmap) } finally { bitmap.recycle() }
             runOnUiThread { render(result) }
         } catch (e: Exception) {
             Log.e(TAG, "Inference failed", e)
@@ -103,8 +102,8 @@ class MainActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
+        analysisExecutor.execute { detector?.close() }
         analysisExecutor.shutdown()
-        detector.close()
     }
 
     companion object {

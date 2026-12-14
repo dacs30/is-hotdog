@@ -1,21 +1,48 @@
-# SeeFood 🌭 — Android Hot Dog Detector
+# SeeFood 🌭 — Hot Dog Detector for Android and iOS
 
-A fully offline Android app that points your camera at the world and tells you one thing:
-**HOTDOG** or **NOT HOTDOG**. Inspired by Silicon Valley's "SeeFood".
+SeeFood runs on **Android 8.0+** and **iPhone with iOS 15+**. Point the camera at
+food to get an offline verdict: **HOTDOG** or **NOT HOTDOG**. Inspired by Silicon
+Valley's "SeeFood".
 
 It runs an on-device **YOLOv8n** TFLite model (COCO class 52 = `hot dog`) — no network,
 no server, all inference on the phone.
 
 And yes, this is from the Silicon Valley TV show.
 
-## Stack
+## iPhone (iOS 15+)
+
+The native SwiftUI app in `ios/` uses AVFoundation and TensorFlow Lite Swift.
+Xcode bundles the same `app/src/main/assets/yolov8n.tflite` file as Android;
+there is no second model to export or keep in sync. The rear camera runs in
+portrait and frames are processed locally.
+
+On a Mac with full Xcode and CocoaPods installed:
+
+```bash
+cd ios
+pod install
+open SeeFood.xcworkspace
+```
+
+Select the **SeeFood** scheme and a connected iPhone. Under **Signing &
+Capabilities**, select your development team (and a unique bundle identifier
+if needed). Run and allow camera access. The simulator can run the detector
+tests (**Product > Test**), but the live camera needs a physical iPhone.
+For a parity check, point both phones at the same hot-dog photo and then at a
+non-hot-dog photo; compare the labels rather than expecting identical camera exposures.
+
+`ios/project.yml` is the XcodeGen source for the checked-in Xcode project.
+Only when changing the project structure, run `xcodegen generate` in `ios/`
+before running `pod install` again.
+
+## Android stack
 
 - **Kotlin** + **CameraX** (preview + image analysis)
 - **TensorFlow Lite** 2.14 (GPU delegate with CPU fallback)
 - Min SDK **26** (Android 8.0), compile/target SDK **36**
 - AGP 8.9.1, Kotlin 2.0.21, Gradle 8.13
 
-## Project layout
+## Android project layout
 
 ```
 app/src/main/
@@ -31,7 +58,7 @@ app/src/main/
 
 ## How it works
 
-1. CameraX `ImageAnalysis` (RGBA_8888, KEEP_ONLY_LATEST) hands each frame to a background thread.
+1. CameraX on Android and AVFoundation on iOS deliver camera frames to a background thread, dropping stale frames when inference is busy.
 2. The frame is rotated upright and scaled to **640×640**, normalized to `[0,1]` RGB in **NHWC** order.
 3. The interpreter runs YOLOv8n; output is `[1, 84, 8400]` — 4 box coords + 80 class scores × 8400 candidate boxes.
 4. We take the max score across all boxes for **channel 56** (`4 + 52`, the "hot dog" class).
@@ -40,7 +67,7 @@ app/src/main/
 `HotdogDetector` reads the model's actual input/output tensor shapes at load time, so it stays
 correct even if you re-export with a different layout.
 
-## Build
+## Build for Android
 
 ```bash
 # JBR from Android Studio works as the JDK:

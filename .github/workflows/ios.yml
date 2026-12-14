@@ -1,0 +1,24 @@
+name: iPhone
+on:
+  push:
+    paths: ['ios/**', 'app/src/main/assets/yolov8n.tflite', '.github/workflows/ios.yml']
+  pull_request:
+    paths: ['ios/**', 'app/src/main/assets/yolov8n.tflite', '.github/workflows/ios.yml']
+permissions:
+  contents: read
+jobs:
+  simulator:
+    runs-on: macos-15
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v4
+      - run: pod install --deployment
+      - name: Run detector tests on an iPhone simulator
+        run: |
+          device=$(xcrun simctl list -j devices available |
+            jq -er 'first(.devices | to_entries[] | select(.key | contains(".iOS-")) |
+              .value[] | select(.name | startswith("iPhone")) | .udid)')
+          xcodebuild test -workspace SeeFood.xcworkspace -scheme SeeFood \
+            -destination "id=$device" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO

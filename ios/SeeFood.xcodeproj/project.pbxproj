@@ -1,0 +1,541 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 63;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		B1CF45A78F34024FB112CA02 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B1CF45A78F34024FB112CA01 /* Assets.xcassets */; };
+		02F89D975CB92FF525C080D2 /* yolov8n.tflite in Resources */ = {isa = PBXBuildFile; fileRef = 81A58E6A05AC5C0E7E1F6900 /* yolov8n.tflite */; };
+		0579C54DDF10906DE532F60A /* Pods_SeeFoodTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F9615F56F9EC48BF0194E177 /* Pods_SeeFoodTests.framework */; };
+		42419D126D6FB56A727F6A0D /* FrameInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB671CD2B2962A356BFD01E6 /* FrameInput.swift */; };
+		5043EBEE6F5B5C94B22EB32C /* Detection.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4F670251FEE5F8AC80EC247 /* Detection.swift */; };
+		5C31D6764F45691B6E5DD003 /* Pods_SeeFood.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C450DD685CD793737A30B54B /* Pods_SeeFood.framework */; };
+		832F6039FD15EA64E8EEE1D6 /* HotdogDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45CACE9EFC35C4E6A60B7165 /* HotdogDetector.swift */; };
+		B4E2A302C1D84E567B9636CB /* DetectorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A60119871C08628D27FC629A /* DetectorTests.swift */; };
+		C7E26178F4EDCA5ADED33FA9 /* Camera.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0810AC9CAF5842A1A8A4889 /* Camera.swift */; };
+		D1ECFFBA59622A4BA70A991C /* ModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E142CE998D86492E549CD8AD /* ModelTests.swift */; };
+		D3BBCB3B787E902E065D15D9 /* SeeFoodApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24F80037262196515BD3D914 /* SeeFoodApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		D7FA816135E90982EF540174 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 64F0F7CA45E6B41768274EF9 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1F89B5EE8CE9C7A0AB2E94ED;
+			remoteInfo = SeeFood;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		B1CF45A78F34024FB112CA01 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		0E28E49760F622147AFC74D9 /* Pods-SeeFoodTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SeeFoodTests.debug.xcconfig"; path = "Target Support Files/Pods-SeeFoodTests/Pods-SeeFoodTests.debug.xcconfig"; sourceTree = "<group>"; };
+		1D9EDD18BA98605D1AEE4BCF /* Pods-SeeFoodTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SeeFoodTests.release.xcconfig"; path = "Target Support Files/Pods-SeeFoodTests/Pods-SeeFoodTests.release.xcconfig"; sourceTree = "<group>"; };
+		24F80037262196515BD3D914 /* SeeFoodApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeeFoodApp.swift; sourceTree = "<group>"; };
+		262EDA2ED987C9555A47E20B /* SeeFood.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SeeFood.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		45CACE9EFC35C4E6A60B7165 /* HotdogDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotdogDetector.swift; sourceTree = "<group>"; };
+		7C59938392135B9E2F66B975 /* SeeFoodTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SeeFoodTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		81A58E6A05AC5C0E7E1F6900 /* yolov8n.tflite */ = {isa = PBXFileReference; lastKnownFileType = file; path = yolov8n.tflite; sourceTree = "<group>"; };
+		A4F670251FEE5F8AC80EC247 /* Detection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Detection.swift; sourceTree = "<group>"; };
+		A60119871C08628D27FC629A /* DetectorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetectorTests.swift; sourceTree = "<group>"; };
+		A94371A62F295B71A19B5D1B /* Pods-SeeFood.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SeeFood.debug.xcconfig"; path = "Target Support Files/Pods-SeeFood/Pods-SeeFood.debug.xcconfig"; sourceTree = "<group>"; };
+		C450DD685CD793737A30B54B /* Pods_SeeFood.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_SeeFood.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		DE061C819B186286C43E246B /* Pods-SeeFood.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SeeFood.release.xcconfig"; path = "Target Support Files/Pods-SeeFood/Pods-SeeFood.release.xcconfig"; sourceTree = "<group>"; };
+		E0810AC9CAF5842A1A8A4889 /* Camera.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Camera.swift; sourceTree = "<group>"; };
+		E142CE998D86492E549CD8AD /* ModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelTests.swift; sourceTree = "<group>"; };
+		EB671CD2B2962A356BFD01E6 /* FrameInput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FrameInput.swift; sourceTree = "<group>"; };
+		F9615F56F9EC48BF0194E177 /* Pods_SeeFoodTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_SeeFoodTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		1897C9E46596010CCE3B5B4D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0579C54DDF10906DE532F60A /* Pods_SeeFoodTests.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A44A35138B727F4A1ECAEE34 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5C31D6764F45691B6E5DD003 /* Pods_SeeFood.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1F4EEC86A4D29F678501F12D /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				C450DD685CD793737A30B54B /* Pods_SeeFood.framework */,
+				F9615F56F9EC48BF0194E177 /* Pods_SeeFoodTests.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		2AB713844BA9378BED34EDD6 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				262EDA2ED987C9555A47E20B /* SeeFood.app */,
+				7C59938392135B9E2F66B975 /* SeeFoodTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		2B39E267CC5A108EB8D28B6F /* SeeFoodTests */ = {
+			isa = PBXGroup;
+			children = (
+				A60119871C08628D27FC629A /* DetectorTests.swift */,
+				E142CE998D86492E549CD8AD /* ModelTests.swift */,
+			);
+			path = SeeFoodTests;
+			sourceTree = "<group>";
+		};
+		355829B81A2471637939A996 /* assets */ = {
+			isa = PBXGroup;
+			children = (
+				81A58E6A05AC5C0E7E1F6900 /* yolov8n.tflite */,
+			);
+			name = assets;
+			path = ../app/src/main/assets;
+			sourceTree = "<group>";
+		};
+		4CDC3F7E393F7D1CC5F1EAF7 /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				A94371A62F295B71A19B5D1B /* Pods-SeeFood.debug.xcconfig */,
+				DE061C819B186286C43E246B /* Pods-SeeFood.release.xcconfig */,
+				0E28E49760F622147AFC74D9 /* Pods-SeeFoodTests.debug.xcconfig */,
+				1D9EDD18BA98605D1AEE4BCF /* Pods-SeeFoodTests.release.xcconfig */,
+			);
+			path = Pods;
+			sourceTree = "<group>";
+		};
+		699CD7D3F61D3C70CCE3E49B /* SeeFood */ = {
+			isa = PBXGroup;
+			children = (
+				E0810AC9CAF5842A1A8A4889 /* Camera.swift */,
+				A4F670251FEE5F8AC80EC247 /* Detection.swift */,
+				EB671CD2B2962A356BFD01E6 /* FrameInput.swift */,
+				45CACE9EFC35C4E6A60B7165 /* HotdogDetector.swift */,
+				24F80037262196515BD3D914 /* SeeFoodApp.swift */,
+				B1CF45A78F34024FB112CA01 /* Assets.xcassets */,
+			);
+			path = SeeFood;
+			sourceTree = "<group>";
+		};
+		B72ADFFCE3409CC09A70F2CE = {
+			isa = PBXGroup;
+			children = (
+				355829B81A2471637939A996 /* assets */,
+				699CD7D3F61D3C70CCE3E49B /* SeeFood */,
+				2B39E267CC5A108EB8D28B6F /* SeeFoodTests */,
+				2AB713844BA9378BED34EDD6 /* Products */,
+				4CDC3F7E393F7D1CC5F1EAF7 /* Pods */,
+				1F4EEC86A4D29F678501F12D /* Frameworks */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1F89B5EE8CE9C7A0AB2E94ED /* SeeFood */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 436C8524933EAC96A65C8055 /* Build configuration list for PBXNativeTarget "SeeFood" */;
+			buildPhases = (
+				0D084EBA5FA1CB102C245934 /* [CP] Check Pods Manifest.lock */,
+				D6F181959C8C640C5057B3D1 /* Sources */,
+				D616EC97FB01196799082378 /* Resources */,
+				A44A35138B727F4A1ECAEE34 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SeeFood;
+			productName = SeeFood;
+			productReference = 262EDA2ED987C9555A47E20B /* SeeFood.app */;
+			productType = "com.apple.product-type.application";
+		};
+		38DEE03C622BBA59D5069426 /* SeeFoodTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3F27149186D9EFCE1C1FE56C /* Build configuration list for PBXNativeTarget "SeeFoodTests" */;
+			buildPhases = (
+				19B2BB93654769AFAF1B4517 /* [CP] Check Pods Manifest.lock */,
+				B1D4C66DEB311FCBF5EB42B5 /* Sources */,
+				1897C9E46596010CCE3B5B4D /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				6A5F3E6EBE78ACD400B0C7D6 /* PBXTargetDependency */,
+			);
+			name = SeeFoodTests;
+			productName = SeeFoodTests;
+			productReference = 7C59938392135B9E2F66B975 /* SeeFoodTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		64F0F7CA45E6B41768274EF9 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+			};
+			buildConfigurationList = 1C3D46EE63AE04E2173302CD /* Build configuration list for PBXProject "SeeFood" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = B72ADFFCE3409CC09A70F2CE;
+			minimizedProjectReferenceProxies = 1;
+			productRefGroup = 2AB713844BA9378BED34EDD6 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				1F89B5EE8CE9C7A0AB2E94ED /* SeeFood */,
+				38DEE03C622BBA59D5069426 /* SeeFoodTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		D616EC97FB01196799082378 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				02F89D975CB92FF525C080D2 /* yolov8n.tflite in Resources */,
+				B1CF45A78F34024FB112CA02 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		0D084EBA5FA1CB102C245934 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-SeeFood-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		19B2BB93654769AFAF1B4517 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-SeeFoodTests-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		B1D4C66DEB311FCBF5EB42B5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B4E2A302C1D84E567B9636CB /* DetectorTests.swift in Sources */,
+				D1ECFFBA59622A4BA70A991C /* ModelTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D6F181959C8C640C5057B3D1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C7E26178F4EDCA5ADED33FA9 /* Camera.swift in Sources */,
+				5043EBEE6F5B5C94B22EB32C /* Detection.swift in Sources */,
+				42419D126D6FB56A727F6A0D /* FrameInput.swift in Sources */,
+				832F6039FD15EA64E8EEE1D6 /* HotdogDetector.swift in Sources */,
+				D3BBCB3B787E902E065D15D9 /* SeeFoodApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		6A5F3E6EBE78ACD400B0C7D6 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1F89B5EE8CE9C7A0AB2E94ED /* SeeFood */;
+			targetProxy = D7FA816135E90982EF540174 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		14E9991EA22D8EB23EAD36F3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		23304895F2355C4BE773946B /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 1D9EDD18BA98605D1AEE4BCF /* Pods-SeeFoodTests.release.xcconfig */;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.seefood.hotdog.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SeeFood.app/SeeFood";
+			};
+			name = Release;
+		};
+		2DB32B3EB55C1D329C5D28DB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		8EE72E0A28F5443DC8FC6DF7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 0E28E49760F622147AFC74D9 /* Pods-SeeFoodTests.debug.xcconfig */;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.seefood.hotdog.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SeeFood.app/SeeFood";
+			};
+			name = Debug;
+		};
+		9299EE4C6047DAFCFD40CFB6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = DE061C819B186286C43E246B /* Pods-SeeFood.release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "SeeFood uses the camera to detect hot dogs on your device.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.seefood.hotdog;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		939F9FBADD5A191ACC3FD0A4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A94371A62F295B71A19B5D1B /* Pods-SeeFood.debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "SeeFood uses the camera to detect hot dogs on your device.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.seefood.hotdog;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1C3D46EE63AE04E2173302CD /* Build configuration list for PBXProject "SeeFood" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2DB32B3EB55C1D329C5D28DB /* Debug */,
+				14E9991EA22D8EB23EAD36F3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		3F27149186D9EFCE1C1FE56C /* Build configuration list for PBXNativeTarget "SeeFoodTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8EE72E0A28F5443DC8FC6DF7 /* Debug */,
+				23304895F2355C4BE773946B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		436C8524933EAC96A65C8055 /* Build configuration list for PBXNativeTarget "SeeFood" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				939F9FBADD5A191ACC3FD0A4 /* Debug */,
+				9299EE4C6047DAFCFD40CFB6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 64F0F7CA45E6B41768274EF9 /* Project object */;
+}

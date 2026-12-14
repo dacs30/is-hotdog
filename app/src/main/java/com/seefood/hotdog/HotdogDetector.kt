@@ -35,6 +35,7 @@ class HotdogDetector(context: Context) {
 
     private val inputBuffer: ByteBuffer
     private val pixels: IntArray
+    private val output: Array<Array<FloatArray>>
 
     init {
         val model = FileUtil.loadMappedFile(context, MODEL_FILE)
@@ -62,6 +63,7 @@ class HotdogDetector(context: Context) {
         channelsFirst = outputShape[1] < outputShape[2]
         numChannels = if (channelsFirst) outputShape[1] else outputShape[2]
         numBoxes = if (channelsFirst) outputShape[2] else outputShape[1]
+        output = Array(1) { Array(outputShape[1]) { FloatArray(outputShape[2]) } }
 
         inputBuffer = ByteBuffer
             .allocateDirect(inputSize * inputSize * 3 * 4) // float32, RGB
@@ -76,16 +78,8 @@ class HotdogDetector(context: Context) {
         loadInput(resized)
         if (resized != bitmap) resized.recycle()
 
-        val output = Array(1) { Array(numChannels) { FloatArray(numBoxes) } }
-        // When channels-last, the interpreter expects [1, numBoxes, numChannels].
-        if (channelsFirst) {
-            interpreter.run(inputBuffer, output)
-        } else {
-            val lastOut = Array(1) { Array(numBoxes) { FloatArray(numChannels) } }
-            interpreter.run(inputBuffer, lastOut)
-            return parseChannelsLast(lastOut[0])
-        }
-        return parseChannelsFirst(output[0])
+        interpreter.run(inputBuffer, output)
+        return if (channelsFirst) parseChannelsFirst(output[0]) else parseChannelsLast(output[0])
     }
 
     /** output[channel][box] — pick the best "hot dog" score across all boxes. */

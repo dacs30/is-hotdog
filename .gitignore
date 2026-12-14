@@ -16,3 +16,9 @@ yolov8n_saved_model/
 *.onnx
 yolov8n.pt
 calibration_image_sample_data_*.npy
+
+# Local Xcode and CocoaPods output
+xcuserdata/
+ios/Pods/
+ios/build/
+ios/*.xcworkspace/
