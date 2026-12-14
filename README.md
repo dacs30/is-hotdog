@@ -4,6 +4,8 @@ SeeFood runs on **Android 8.0+** and **iPhone with iOS 15+**. Point the camera a
 food to get an offline verdict: **HOTDOG** or **NOT HOTDOG**. Inspired by Silicon
 Valley's "SeeFood".
 
+<img width="360" height="808" alt="SeeFood app screenshot" src="https://github.com/user-attachments/assets/136c2c60-ac45-42aa-84e9-ae854cef973c" />
+
 It runs an on-device **YOLOv8n** TFLite model (COCO class 52 = `hot dog`) — no network,
 no server, all inference on the phone.
 
